@@ -1,0 +1,52 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "snippets-sync",
+  "title": "Snippets Sync",
+  "description": "Sync snippets from GitHub repository",
+  "icon": "extension-icon.png",
+  "author": "alexbast",
+  "license": "MIT",
+  "commands": [
+    {
+      "name": "sync-snippets",
+      "title": "Sync Snippets from GitHub",
+      "description": "Fetch and import snippets from your GitHub repo",
+      "mode": "no-view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "githubRepo",
+      "title": "GitHub Repository",
+      "description": "Format: owner/repo (e.g., username/my-snippets)",
+      "type": "textfield",
+      "required": true,
+      "placeholder": "owner/repo"
+    },
+    {
+      "name": "branch",
+      "title": "Branch",
+      "description": "Branch to fetch snippets from",
+      "type": "textfield",
+      "required": false,
+      "default": "main"
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^1.64.0",
+    "node-fetch": "^3.3.2"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^1.0.8",
+    "@types/node": "20.8.10",
+    "@types/react": "18.2.27",
+    "eslint": "^8.51.0",
+    "typescript": "^5.2.2"
+  },
+  "scripts": {
+    "build": "ray build -e dist",
+    "dev": "ray develop",
+    "fix-lint": "ray lint --fix",
+    "lint": "ray lint"
+  }
+}
